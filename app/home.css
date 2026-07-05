@@ -1,0 +1,198 @@
+.hero-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    padding: 100px 24px;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column-reverse; /* Base is mobile: Stack text under image */
+    align-items: center;
+    gap: 56px;
+    width: 100%;
+}
+
+/* Left Side: Text Content */
+.hero-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center; /* Base is mobile: Centered text */
+    align-items: center;
+    margin: 0;
+}
+
+.hero-greeting {
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.hero-title {
+    font-size: 2.5rem; /* Base is mobile: Smaller font */
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem; /* Base is mobile */
+    font-weight: 600;
+    color: #4b5563;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.hero-description {
+    font-size: 1.125rem;
+    color: #6b7280;
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 0;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px -1px rgba(37, 99, 235, 0.3);
+}
+
+.btn-secondary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background-color: white;
+    color: #111827;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 1rem;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    border-color: #d1d5db;
+    background-color: #f9fafb;
+    transform: translateY(-2px);
+}
+
+/* Right Side: Image */
+.hero-image-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 320px; /* Base is mobile */
+}
+
+.hero-image-container {
+    position: relative;
+    width: 100%;
+}
+
+.hero-image-bg {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    right: -24px;
+    bottom: -24px;
+    background-color: #dbeafe;
+    border-radius: 24px;
+    z-index: 0;
+    transition: transform 0.3s ease;
+}
+
+.hero-image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f3f4f6;
+}
+
+.hero-image-container:hover .hero-image-bg {
+    transform: translate(-8px, -8px);
+}
+
+/* ----- MEDIA QUERIES ----- */
+
+/* 1. Specific tweaks for small phones */
+@media only screen and (max-width: 480px) {
+    .hero-wrapper {
+        padding: 80px 24px 24px 24px;
+    }
+    .hero-title {
+        font-size: 2.2rem; /* Ensure title fits on small screens */
+    }
+}
+
+/* 2. Desktop layout */
+@media only screen and (min-width: 768px) {
+    .hero-wrapper {
+        padding: 100px 50px;
+    }
+
+    .hero-container {
+        flex-direction: row; /* Side-by-side on desktop */
+        justify-content: space-between;
+        gap: 80px;
+    }
+
+    .hero-text {
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .hero-buttons {
+        justify-content: flex-start;
+    }
+
+    .hero-title {
+        font-size: 4rem; /* Big text for desktop */
+    }
+
+    .hero-subtitle {
+        font-size: 2rem;
+    }
+
+    .hero-image-wrapper {
+        max-width: 450px; /* Larger image for desktop */
+    }
+}
